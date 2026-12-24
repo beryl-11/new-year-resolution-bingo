@@ -25,7 +25,7 @@ button {
 .bingo-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    padding: 5px;
+    padding: 10px;
     gap: 10px;
     font-size: 1.5em;
     /* border: 1px solid green; */
@@ -35,7 +35,7 @@ button {
     border: 1.5px solid black;
     border-radius: 5px;
     text-align: center;
-    padding: 10px 15px;
+    padding: 30px 10px;
     background-color: rgba(199, 233, 250, 0.644);
 }
 
