@@ -12,11 +12,13 @@ let editMode = false;
 if (!editMode) {
     slots?.forEach((slot, count) => {
         if (count !== 12) {
-            slot.addEventListener("click", () => slotClickHandler(slot));
+            slot.addEventListener("click", () => slotClickHandler(count));
+            slot.style.color = "black";
         }
     })
 }
 
-function slotClickHandler(s) {
-    console.log("working");
+function slotClickHandler(c) {
+    let s = document.getElementById(`slot${c+1}`);
+    s.style.backgroundColor = "green";
 }
