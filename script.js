@@ -1,3 +1,6 @@
+// CSS variables
+const slotBackgroundColor = "rgba(199, 233, 250, 0.64)";
+
 // Declare all useful elements as variables
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
@@ -12,14 +15,13 @@ let editMode = false;
 if (!editMode) {
     slots?.forEach((slot, count) => {
         if (count !== 12) {
-            slot.addEventListener("click", () => slotClickHandler(count));
-            slot.style.color = "black";
+            slot.addEventListener("click", () => slotClickHandler(slot));
+            // slot.classList.tog
         }
     })
 }
 
 // Event Handlers
-function slotClickHandler(c) {
-    let s = document.getElementById(`slot${c+1}`);
-    s.style.backgroundColor = "green";
+function slotClickHandler(s) {
+    s.classList.toggle("completed");
 }
