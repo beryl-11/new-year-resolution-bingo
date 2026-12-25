@@ -1,12 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&display=swap');
 
 :root {
-    background-color: aliceblue;
+    --background-color: aliceblue;
+    --text-color: rgb(41, 43, 45);
+    --slot-background-color: rgba(199, 233, 250, 0.644);
+    /* background-color: aliceblue;
     font-family: "Amatic SC", sans-serif;
     font-weight: 400;
     font-style: normal;
     text-align: center;
-    color: rgb(41, 43, 45);
+    color: rgb(41, 43, 45); */
+}
+
+body {
+    background-color: var(--background-color);
+    font-family: "Amatic SC", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    text-align: center;
+    color: var(--text-color);
 }
 
 h1 {
@@ -19,8 +31,6 @@ button {
     font-weight: 400;
     font-style: normal;
     font-size: 1.1em;
-    /* background-color: blue;
-    border: 2px yellow; */
 }
 
 .bingo-board {
@@ -29,18 +39,17 @@ button {
     padding: 10px;
     gap: 10px;
     font-size: 1.5em;
-    /* border: 1px solid green; */
 }
 
 .board-slot {
-    border: 2px solid rgb(41, 43, 45);;
+    border: 2px solid var(--text-color);
     border-radius: 5px;
     text-align: center;
     padding: 30px 10px;
-    background-color: rgba(199, 233, 250, 0.644);
+    background-color: var(--slot-background-color);
 }
 
-.free-slot {
+#free-slot {
     grid-row: 3;
     grid-column: 3;
     background-color: rgb(152, 208, 245);
