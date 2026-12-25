@@ -66,19 +66,18 @@ h1 {
 /* width */
 .board-slot::-webkit-scrollbar {
     width: 8px;
+    height: 50%;
 }
 
 /* Track */
 .board-slot::-webkit-scrollbar-track {
-    background: #add7cd34;
-    border-radius: 10px;
+    background: transparent;
 }
 
 /* Handle */
 .board-slot::-webkit-scrollbar-thumb {
     background: #c0fff0cc;
     border-radius: 20px;
-    height: 20px;
 }
 
 /* Handle on hover */
