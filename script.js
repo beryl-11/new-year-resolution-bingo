@@ -16,7 +16,6 @@ if (!editMode) {
     slots?.forEach((slot, count) => {
         if (count !== 12) {
             slot.addEventListener("click", () => slotClickHandler(slot));
-            // slot.classList.tog
         }
     })
 }
