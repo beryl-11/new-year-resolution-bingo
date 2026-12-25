@@ -18,6 +18,7 @@ if (!editMode) {
     })
 }
 
+// Event Handlers
 function slotClickHandler(c) {
     let s = document.getElementById(`slot${c+1}`);
     s.style.backgroundColor = "green";
