@@ -3,7 +3,7 @@
 :root {
     --background-color: aliceblue;
     --text-color: rgb(41, 43, 45);
-    --slot-background-color: rgba(199, 233, 250, 0.64);
+    --slot-background-color: rgb(190, 233, 255);
     /* background-color: aliceblue;
     font-family: "Amatic SC", sans-serif;
     font-weight: 400;
@@ -56,6 +56,12 @@ button {
     font-weight: bold;
 }
 
+/* Slot States */
 .completed { 
     background-color: lightgreen;
+}
+
+.bingo-board input:disabled {
+    background-color: var(--slot-background-color);
+    border: none;
 }

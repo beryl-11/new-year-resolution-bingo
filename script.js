@@ -1,5 +1,4 @@
 // CSS variables
-const slotBackgroundColor = "rgba(199, 233, 250, 0.64)";
 
 // Declare all useful elements as variables
 const bingoBoard = document.querySelector(".bingo-board");
@@ -9,16 +8,26 @@ const editButton = document.getElementById("edit-button");
 // Initiate starting start of site (edit or view)
 let editMode = false;
 
+// Switch to edit mode on click of editButton
+
 // Iterate through board slots and
 // 1) Based on state, determine if text or input
 // 2) Add event listener for texts that changes color of box when clicked
-if (!editMode) {
-    slots?.forEach((slot, count) => {
+slots?.forEach((slot, count) => {
+    let inputBox = slot.getElementsByTagName("input")[0];
+    if (!editMode) {
         if (count !== 12) {
-            slot.addEventListener("click", () => slotClickHandler(slot));
+            // remove the input option since this is not edit mode
+            if (inputBox !== undefined) {
+            inputBox.setAttribute("disabled", "");
         }
-    })
-}
+            slot.addEventListener("click", () => slotClickHandler(slot));
+            inputBox.addEventListener("click", () => console.log("J"))
+        }
+    } else {
+        inputBox.removeAttribute("disabled");
+    }
+})
 
 // Event Handlers
 function slotClickHandler(s) {
