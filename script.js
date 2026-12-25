@@ -40,14 +40,8 @@ function slotClickHandler(s) {
 // =========== Modes ===========
 function switchToDisplay() {
     slots?.forEach((slot) => {
-        let displayBox = slot.getElementsByClassName("slot-display")[0];
-        let inputBox = slot.getElementsByClassName("slot-input")[0];
-
-        // TODO: edit the text of the display box based on data and display
-        if (displayBox !== undefined) displayBox.classList.remove("hide");
-
-        // remove the input option since this is not edit mode
-        if (inputBox !== undefined) inputBox.classList.add("hide");
+        // set div to not contenteditable
+        slot.setAttribute("contenteditable", "false");
 
         // add click event handler from slots
         let currSlotClickHandler = slotClickHandler(slot);
@@ -61,14 +55,8 @@ function switchToEdit() {
         // remove click event listener from slots
         slot.removeEventListener("click", slotClickHandlers[i]);
 
-        let displayBox = slot.getElementsByClassName("slot-display")[0];
-        let inputBox = slot.getElementsByTagName("input")[0];
-
-        // hide display box
-        if (displayBox !== undefined) displayBox.classList.add("hide");
-
-        // show the input option
-        if (inputBox !== undefined) inputBox.classList.remove("hide");
+        // set div to contenteditable
+        slot.setAttribute("contenteditable", "true");
     })
 
     slotClickHandlers = [];
