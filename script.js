@@ -5,6 +5,9 @@ const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
 
+// handler collection
+let slotClickHandlers = [];
+
 // Initiate starting state of site (edit or view)
 let editMode = false;
 switchToDisplay();
@@ -28,7 +31,10 @@ function checkEditMode() {
 }
 
 function slotClickHandler(s) {
-    s.classList.toggle("completed");
+    return function() {
+        s.classList.toggle("completed");
+        console.log("handle slot click");
+    }
 }
 
 // =========== Modes ===========
@@ -44,12 +50,17 @@ function switchToDisplay() {
         if (inputBox !== undefined) inputBox.classList.add("hide");
 
         // add click event handler from slots
-        slot.addEventListener("click", () => slotClickHandler(slot));
+        let currSlotClickHandler = slotClickHandler(slot);
+        slotClickHandlers.push(currSlotClickHandler);
+        slot.addEventListener("click", currSlotClickHandler);
     })
 }
 
 function switchToEdit() {
-    slots?.forEach((slot) => {
+    slots?.forEach((slot, i) => {
+        // remove click event listener from slots
+        slot.removeEventListener("click", slotClickHandlers[i]);
+
         let displayBox = slot.getElementsByClassName("slot-display")[0];
         let inputBox = slot.getElementsByTagName("input")[0];
 
@@ -58,8 +69,7 @@ function switchToEdit() {
 
         // show the input option
         if (inputBox !== undefined) inputBox.classList.remove("hide");
-
-        // remove click event listener from slots
-        slot.removeEventListener("click", slotClickHandler);
     })
+
+    slotClickHandlers = [];
 }
