@@ -22,6 +22,72 @@ h1 {
     font-size: 3em;
 }
 
+/* Mode Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 30px;
+    border: 1px solid orange;
+    /* overflow: hidden; */
+}
+
+#edit-save-toggle {
+    visibility: hidden;
+}
+
+.toggle-track {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--slot-background-color);
+    transition: all 10s ease-in-out;
+    border: 2px solid var(--text-color);
+    border-radius: 5px;
+}
+
+.toggle-track::before {
+    position: absolute;
+    content: "👁️";
+    height: 22px;
+    width: 22px;
+    overflow: hidden;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--strong-blue);
+    border-radius: 5px;
+    transition: all .4s ease-in-out;
+}
+
+input:checked + .toggle-track::before {
+    content: "✏️";
+    transform: translateX(25px);
+}
+
+.view-mode-label,
+.edit-mode-label {
+    /* position: absolute; */
+    border: 1px solid green;
+    /* transition: .6s; */
+}
+
+.view-mode-label {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.edit-mode-label {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* The Board and Slots */
 .bingo-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);

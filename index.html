@@ -16,7 +16,12 @@
     </header>
     <main>
         <h1>My ____ Bingo</h1>
-        <input type="checkbox" id="edit-save-toggle" name="edit-save-toggle">
+        <label class="toggle-switch">
+            <input type="checkbox" id="edit-save-toggle" name="edit-save-toggle">
+            <span class="toggle-track"></span>
+            <span class="view-mode-label">View</span>
+            <span class="edit-mode-label">Edit</span>
+        </label>
         <div class="bingo-board">
             <div class="board-slot" id="slot1" role="textbox" aria-multiline="true"></div>
             <div class="board-slot" id="slot2" role="textbox" aria-multiline="true"></div>
