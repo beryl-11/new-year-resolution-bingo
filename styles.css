@@ -2,6 +2,8 @@
 
 :root {
     --background-color: aliceblue;
+    --strong-blue: rgb(152, 208, 245);
+    --strong-blue-highlight: rgba(152, 208, 245, 0.7);
     --text-color: rgb(41, 43, 45);
     --slot-background-color: rgb(190, 233, 255);
 }
@@ -33,9 +35,12 @@ h1 {
     border-radius: 5px;
     text-align: center;
     background-color: var(--slot-background-color);
-    align-content: center;
+    min-height: 5em;
+    max-height: 8.5em;
+    overflow: auto;
+
     display: flex;
-    height: 150px;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
@@ -52,23 +57,31 @@ h1 {
     background-color: lightgreen !important;
 }
 
-.board-slot * {
-    flex: 1;
-    font-size: 1em;
-    text-align: center;
-    padding: 10px 10px;
-}
-
-.board-slot input {
-    font-family: "Amatic SC", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    background-color: transparent;
-    border: none;
-    outline: none;
-}
-
 /* Visibility Mode */
 .hide {
     display: none;
+}
+
+/* Scrollbar Customization for Board Slots */
+/* width */
+.board-slot::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Track */
+.board-slot::-webkit-scrollbar-track {
+    background: #add7cd34;
+    border-radius: 10px;
+}
+
+/* Handle */
+.board-slot::-webkit-scrollbar-thumb {
+    background: #c0fff0cc;
+    border-radius: 20px;
+    height: 20px;
+}
+
+/* Handle on hover */
+.board-slot::-webkit-scrollbar-thumb:hover {
+    background: #dffff7e1;
 }
