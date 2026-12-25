@@ -3,33 +3,63 @@
 // Declare all useful elements as variables
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
-const editButton = document.getElementById("edit-button");
+const modeToggle = document.getElementById("edit-save-toggle");
 
-// Initiate starting start of site (edit or view)
+// Initiate starting state of site (edit or view)
 let editMode = false;
+switchToDisplay();
 
-// Switch to edit mode on click of editButton
-
-// Iterate through board slots and
-// 1) Based on state, determine if text or input
-// 2) Add event listener for texts that changes color of box when clicked
-slots?.forEach((slot, count) => {
-    let inputBox = slot.getElementsByTagName("input")[0];
-    if (!editMode) {
-        if (count !== 12) {
-            // remove the input option since this is not edit mode
-            if (inputBox !== undefined) {
-            inputBox.setAttribute("disabled", "");
-        }
-            slot.addEventListener("click", () => slotClickHandler(slot));
-            inputBox.addEventListener("click", () => console.log("J"))
-        }
-    } else {
-        inputBox.removeAttribute("disabled");
-    }
-})
+// check editMode
+modeToggle.addEventListener("click", checkEditMode);
 
 // Event Handlers
+// Switch to edit mode on click of editButton
+function checkEditMode() {
+    console.log("handling edit");
+    editMode = modeToggle.checked;
+
+    // switch mode based on editMode
+    if (editMode) {
+        switchToEdit();
+    } else {
+        switchToDisplay();
+    }
+
+}
+
 function slotClickHandler(s) {
     s.classList.toggle("completed");
+}
+
+// =========== Modes ===========
+function switchToDisplay() {
+    slots?.forEach((slot) => {
+        let displayBox = slot.getElementsByClassName("slot-display")[0];
+        let inputBox = slot.getElementsByClassName("slot-input")[0];
+
+        // TODO: edit the text of the display box based on data and display
+        if (displayBox !== undefined) displayBox.classList.remove("hide");
+
+        // remove the input option since this is not edit mode
+        if (inputBox !== undefined) inputBox.classList.add("hide");
+
+        // add click event handler from slots
+        slot.addEventListener("click", () => slotClickHandler(slot));
+    })
+}
+
+function switchToEdit() {
+    slots?.forEach((slot) => {
+        let displayBox = slot.getElementsByClassName("slot-display")[0];
+        let inputBox = slot.getElementsByTagName("input")[0];
+
+        // hide display box
+        if (displayBox !== undefined) displayBox.classList.add("hide");
+
+        // show the input option
+        if (inputBox !== undefined) inputBox.classList.remove("hide");
+
+        // remove click event listener from slots
+        slot.removeEventListener("click", slotClickHandler);
+    })
 }
