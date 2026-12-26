@@ -86,6 +86,7 @@ a {
 
 .view-mode-label,
 .edit-mode-label {
+    font-size: 1.2em;
     /* border: 1px solid green; */
     /* transition: .6s; */
     /* TODO: Potentially add an animation for text later */
