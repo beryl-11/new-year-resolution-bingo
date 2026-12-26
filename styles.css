@@ -35,9 +35,10 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid orange;
+    /* border: 1px solid orange; */
     user-select: none;
     padding: 0;
+    gap: 5px;
 }
 
 #edit-save-toggle {
@@ -80,36 +81,31 @@ a {
 
 .toggle-label {
     align-items: center;
-    border: 1px solid blue;
     display: inline-flex;
 }
 
 .view-mode-label,
 .edit-mode-label {
     /* border: 1px solid green; */
-    transition: .6s;
+    /* transition: .6s; */
+    /* TODO: Potentially add an animation for text later */
 }
 
 .view-mode-label {
     opacity: 1;
-    width: 100%;
-    transform: translateY(0);
+    width: 0;
 }
 
 .edit-mode-label {
     opacity: 0;
-    width: 0;
-    transform: translateY(10px);
 }
 
 #edit-save-toggle:checked~.toggle-label .view-mode-label {
     opacity: 0;
-    transform: translateY(-10px);
 }
 
 #edit-save-toggle:checked~.toggle-label .edit-mode-label {
     opacity: 1;
-    transform: translateY(0);
 }
 
 /* The Board and Slots */
