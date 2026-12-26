@@ -26,13 +26,12 @@ h1 {
 .toggle-switch {
     position: relative;
     display: inline-flex;
-    gap: 10px;
-    align-items: center;
-    justify-content: center;
     width: 55px;
     height: 30px;
+    align-items: center;
+    justify-content: center;
     border: 1px solid orange;
-    /* overflow: hidden; */
+    user-select: none;
 }
 
 #edit-save-toggle {
@@ -65,14 +64,21 @@ h1 {
     transition: all .4s ease-in-out;
 }
 
-input:checked + .toggle-track::before {
+input:checked+.toggle-track::before {
     content: "✏️";
     transform: translateX(25px);
 }
 
+.toggle-label {
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-width: 25px;
+}
+
 .view-mode-label,
 .edit-mode-label {
-    /* position: absolute; */
+    position: absolute;
     border: 1px solid green;
     /* transition: .6s; */
 }
