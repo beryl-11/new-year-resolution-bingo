@@ -22,7 +22,8 @@ h1 {
     font-size: 3em;
 }
 
-p, a {
+p,
+a {
     font-size: 1.1em;
     color: var(--text-color);
     text-decoration: none;
@@ -70,7 +71,7 @@ p, a {
     transition: all .4s ease-in-out;
 }
 
-input:checked+.toggle-track::before {
+#edit-save-toggle:checked+.toggle-track::before {
     content: "✏️";
     transform: translateX(25px);
 }
@@ -86,7 +87,7 @@ input:checked+.toggle-track::before {
 .edit-mode-label {
     position: absolute;
     border: 1px solid green;
-    /* transition: .6s; */
+    transition: .6s;
 }
 
 .view-mode-label {
@@ -97,6 +98,16 @@ input:checked+.toggle-track::before {
 .edit-mode-label {
     opacity: 0;
     transform: translateY(10px);
+}
+
+#edit-save-toggle:checked ~ .toggle-label .view-mode-label {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+#edit-save-toggle:checked ~ .toggle-label .edit-mode-label {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* The Board and Slots */
