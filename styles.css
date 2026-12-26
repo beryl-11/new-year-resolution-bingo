@@ -22,6 +22,12 @@ h1 {
     font-size: 3em;
 }
 
+p, a {
+    font-size: 1.1em;
+    color: var(--text-color);
+    text-decoration: none;
+}
+
 /* Mode Toggle Switch */
 .toggle-switch {
     position: relative;
