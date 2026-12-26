@@ -20,6 +20,7 @@ body {
 h1 {
     font-weight: 700;
     font-size: 3em;
+    margin-bottom: 0.5em;
 }
 
 p,
@@ -31,81 +32,82 @@ a {
 
 /* Mode Toggle Switch */
 .toggle-switch {
-    position: relative;
     display: inline-flex;
-    width: 55px;
-    height: 30px;
     align-items: center;
     justify-content: center;
     border: 1px solid orange;
     user-select: none;
+    padding: 0;
 }
 
 #edit-save-toggle {
     visibility: hidden;
+    margin: 0;
+    width: 0;
+    height: 0;
 }
 
 .toggle-track {
-    position: absolute;
+    /* Positioning */
+    width: 55px;
+    height: 28px;
+    position: relative;
+
+    /* Appearance */
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
     background-color: var(--slot-background-color);
-    transition: all 10s ease-in-out;
     border: 2px solid var(--text-color);
     border-radius: 5px;
 }
 
-.toggle-track::before {
+.toggle-switch-thumb {
+    /* Positioning */
     position: absolute;
-    content: "👁️";
-    height: 22px;
-    width: 22px;
-    overflow: hidden;
+    aspect-ratio: 1 / 1;
     left: 2px;
     bottom: 2px;
+    height: 24px;
+
+    /* Appearance */
     background-color: var(--strong-blue);
     border-radius: 5px;
-    transition: all .4s ease-in-out;
+    transition: transform .3s ease-in;
 }
 
-#edit-save-toggle:checked+.toggle-track::before {
-    content: "✏️";
-    transform: translateX(25px);
+#edit-save-toggle:checked+.toggle-track>.toggle-switch-thumb {
+    transform: translateX(27px);
 }
 
 .toggle-label {
-    display: flex;
-    position: relative;
     align-items: center;
-    min-width: 25px;
+    border: 1px solid blue;
+    display: inline-flex;
 }
 
 .view-mode-label,
 .edit-mode-label {
-    position: absolute;
-    border: 1px solid green;
+    /* border: 1px solid green; */
     transition: .6s;
 }
 
 .view-mode-label {
     opacity: 1;
+    width: 100%;
     transform: translateY(0);
 }
 
 .edit-mode-label {
     opacity: 0;
+    width: 0;
     transform: translateY(10px);
 }
 
-#edit-save-toggle:checked ~ .toggle-label .view-mode-label {
+#edit-save-toggle:checked~.toggle-label .view-mode-label {
     opacity: 0;
     transform: translateY(-10px);
 }
 
-#edit-save-toggle:checked ~ .toggle-label .edit-mode-label {
+#edit-save-toggle:checked~.toggle-label .edit-mode-label {
     opacity: 1;
     transform: translateY(0);
 }
