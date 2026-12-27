@@ -1,5 +1,6 @@
 // Imports
 import { auth, db } from "./firebase.js";
+import { signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // Declare all useful elements as variables
 const signInButton = document.getElementById("sign-in-button");
@@ -17,7 +18,26 @@ switchToDisplay();
 // check editMode
 modeToggle.addEventListener("click", checkEditMode);
 
+// check for sign in and handle it
+signInButton.addEventListener("click", handleSignIn);
+
 // Event Handlers
+function handleSignIn() {
+    // sign in
+    signInAnonymously(auth).then(() => {
+        console.log("sign in success!");
+    }).catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(`${errorCode}: ${errorMessage}`);
+    });
+
+    // change appearance
+    let signedIn = document.createElement("p", "Hi You");
+    signInButton.parentElement.appendChild(signedIn);
+    signInButton.parentElement.removeChild(signInButton);
+}
+
 // Switch to edit mode on click of editButton
 function checkEditMode() {
     console.log("handling edit");
@@ -33,7 +53,7 @@ function checkEditMode() {
 }
 
 function slotClickHandler(s) {
-    return function() {
+    return function () {
         s.classList.toggle("completed");
         console.log("handle slot click");
     }
