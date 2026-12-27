@@ -4,7 +4,6 @@ import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/1
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
-console.log(authButton);
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
@@ -62,7 +61,6 @@ function handleAuth() {
 
 // Switch to edit mode on click of editButton
 function checkEditMode() {
-    console.log("handling edit");
     editMode = modeToggle.checked;
 
     // switch mode based on editMode
@@ -77,7 +75,6 @@ function checkEditMode() {
 function slotClickHandler(s) {
     return function () {
         s.classList.toggle("completed");
-        console.log("handle slot click");
     }
 }
 
