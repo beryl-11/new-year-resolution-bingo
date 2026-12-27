@@ -60,14 +60,14 @@ function handleAuth() {
             // update uid
             uid = null;
             console.log("signed out successfully!");
+
+            // change appearance upon success
+            authButton.textContent = "Sign In";
         }).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
             console.error(`${errorCode}: ${errorMessage}`);
         })
-
-        // change appearance
-        authButton.textContent = "Sign In";
     }
 }
 
