@@ -120,6 +120,13 @@ a {
 }
 
 .board-slot {
+    /* Flexbox */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* Appearance */
     border: 2px solid var(--text-color);
     border-radius: 5px;
     text-align: center;
@@ -129,12 +136,6 @@ a {
     overflow: auto;
     word-break: break-all;
     hyphens: auto;
-
-    /* Flexbox */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
 }
 
 #free-slot {
