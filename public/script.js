@@ -1,54 +1,63 @@
 // Imports
 import { auth, db } from "./firebase.js";
-import { signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // Declare all useful elements as variables
-const signInButton = document.getElementById("sign-in-button");
-const signOutButton = document.getElementById("sign-out-button");
+const authButton = document.getElementById("auth-button");
+console.log(authButton);
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
+
+// track site states
+let editMode = false;
+let signedOut = true;
 
 // handler collection
 let slotClickHandlers = [];
 
 // Initiate starting state of site (edit or view)
-let editMode = false;
 switchToDisplay();
 
 // check editMode
 modeToggle.addEventListener("click", checkEditMode);
 
 // Authentication
-// remove sign out button at start
-signOutButton.addEventListener("click", handleSignOut);
-signOutButton.parentElement.removeChild(signOutButton);
-
-// check for sign in and handle it
-signInButton.addEventListener("click", handleSignIn);
+// check auth state
+authButton.addEventListener("click", handleAuth);
 
 // Event Handlers
-// handle signing in
-function handleSignIn() {
-    // sign in
-    signInAnonymously(auth).then(() => {
-        console.log("sign in success!");
-    }).catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        console.log(`${errorCode}: ${errorMessage}`);
-    });
+// handle authentication depending on signedOut
+function handleAuth() {
+    if (signedOut) {
+        // sign in to firebase
+        signInAnonymously(auth).then(() => {
+            // switch state
+            signedOut = false;
+            console.log("sign in success!");
 
-    // change appearance
-    signInButton.parentElement.appendChild(signOutButton);
-    signInButton.parentElement.removeChild(signInButton);
-}
+            // change appearance upon success
+            authButton.textContent = "Sign Out";
+        }).catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            console.error(`${errorCode}: ${errorMessage}`);
+        });
+    } else {
+        // sign out from firebase
+        signOut(auth).then(() => {
+            // switch state
+            signedOut = true;
+            console.log("signed out successfully!");
+        }).catch((error) => {
+            const errorCode = error.code;
+            const errorMessage = error.message;
+            console.error(`${errorCode}: ${errorMessage}`);
+        })
 
-function handleSignOut() {
-    console.log("sign out clicked");
-    // change appearance
-    signOutButton.parentElement.appendChild(signInButton);
-    signOutButton.parentElement.removeChild(signOutButton);
+        // change appearance
+        authButton.textContent = "Sign In";
+    }
 }
 
 // Switch to edit mode on click of editButton
