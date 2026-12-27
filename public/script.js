@@ -11,7 +11,7 @@ const modeToggle = document.getElementById("edit-save-toggle");
 
 // track site states
 let editMode = false;
-let signedOut = true;
+let uid = auth.currentUser;
 
 // handler collection
 let slotClickHandlers = [];
@@ -26,33 +26,28 @@ modeToggle.addEventListener("click", checkEditMode);
 // check auth state
 authButton.addEventListener("click", handleAuth);
 
-async function createDBEntry() {
-    try {
-        const docRef = await addDoc(collection(db, "users"), {
-            friends: [],
-            resolutions: [],
-        });
-        console.log("Document written with ID: ", docRef.id);
-    } catch (e) {
-        console.error("Error adding document: ", e);
-    }
+async function createDBEntry(uid) {
+    await setDoc(doc(db, "users", uid), {
+        resolutions: [],
+        friends: []
+    });
 }
 
 // Event Handlers
 // handle authentication depending on signedOut
 function handleAuth() {
-    if (signedOut) {
+    if (!uid) {
         // sign in to firebase
         signInAnonymously(auth).then(() => {
-            // switch state
-            signedOut = false;
-            console.log("sign in success!");
+            // update uid
+            uid = auth.currentUser.uid;
+            console.log("sign in success!", uid);
 
             // change appearance upon success
             authButton.textContent = "Sign Out";
 
             // create new database entry for user
-            createDBEntry();
+            // createDBEntry();
 
         }).catch((error) => {
             const errorCode = error.code;
@@ -62,8 +57,8 @@ function handleAuth() {
     } else {
         // sign out from firebase
         signOut(auth).then(() => {
-            // switch state
-            signedOut = true;
+            // update uid
+            uid = null;
             console.log("signed out successfully!");
         }).catch((error) => {
             const errorCode = error.code;
