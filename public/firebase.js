@@ -22,4 +22,4 @@ const provider = new GoogleAuthProvider();
 // Emulators
 connectAuthEmulator(auth, "http://127.0.0.1:9099");
 connectFirestoreEmulator(db, '127.0.0.1', 8080);
-export { auth, db };
+export { auth, db, provider };
