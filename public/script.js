@@ -1,7 +1,7 @@
 // Imports
 import { auth, db } from "./firebase.js";
 import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { collection, addDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
