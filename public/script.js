@@ -13,6 +13,7 @@ const modeToggle = document.getElementById("edit-save-toggle");
 // track site states
 let editMode = false;
 let uid = auth.currentUser;
+const default_resolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
 
 // handler collection
 let slotClickHandlers = [];
@@ -27,7 +28,7 @@ authButton.addEventListener("click", handleAuth);
 /** Initializes an empty dataset for the the given {@link uid}. */
 async function createDBEntry() {
     await setDoc(doc(db, "users", uid), {
-        resolutions: ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""],
+        resolutions: default_resolutions,
         friends: []
     });
 }
@@ -150,6 +151,9 @@ async function getSlotText(slotIndex) {
         } else {
             // docSnap.data() will be undefined in this case
             console.log("No such document!");
+            return default_resolutions[slotIndex];
         }
+    } else {
+        return default_resolutions[slotIndex];
     }
 }
