@@ -24,6 +24,7 @@ modeToggle.addEventListener("click", checkEditMode);
 // check auth state
 authButton.addEventListener("click", handleAuth);
 
+/** Initializes an empty dataset for the the given {@link uid}. */
 async function createDBEntry() {
     await setDoc(doc(db, "users", uid), {
         resolutions: ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""],
