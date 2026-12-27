@@ -77,7 +77,7 @@ function handleAuth() {
 
 /** Handle click event on friendsButton */
 function showFriendsModal() {
-    
+    alert("Friends option coming soon");
 }
 
 /** Checks {@link editMode} and switches to the appropriate mode accordingly. */ 
