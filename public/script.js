@@ -29,9 +29,8 @@ authButton.addEventListener("click", handleAuth);
 async function createDBEntry() {
     try {
         const docRef = await addDoc(collection(db, "users"), {
-            first: "Ada",
-            last: "Lovelace",
-            born: 1815
+            friends: [],
+            resolutions: [],
         });
         console.log("Document written with ID: ", docRef.id);
     } catch (e) {
