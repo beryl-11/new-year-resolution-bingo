@@ -131,8 +131,8 @@ a {
     border-radius: 5px;
     text-align: center;
     background-color: var(--slot-background-color);
-    min-height: 5em;
-    max-height: 8.5em;
+    min-height: 20vh;
+    max-height: 33vh;
     overflow: auto;
     word-break: break-all;
     hyphens: auto;
