@@ -26,7 +26,7 @@ modeToggle.addEventListener("click", checkEditMode);
 // check auth state
 authButton.addEventListener("click", handleAuth);
 
-async function createDBEntry(uid) {
+async function createDBEntry() {
     await setDoc(doc(db, "users", uid), {
         resolutions: [],
         friends: []
@@ -47,7 +47,7 @@ function handleAuth() {
             authButton.textContent = "Sign Out";
 
             // create new database entry for user
-            // createDBEntry();
+            createDBEntry();
 
         }).catch((error) => {
             const errorCode = error.code;
