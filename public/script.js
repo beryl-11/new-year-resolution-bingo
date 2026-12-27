@@ -61,6 +61,7 @@ function handleAuth() {
 
             // change appearance upon success
             authButton.textContent = "Sign In";
+            switchToDisplay();
         }).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
