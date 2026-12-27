@@ -1,4 +1,5 @@
-// CSS variables
+// Imports
+import { auth, db } from "../firebase";
 
 // Declare all useful elements as variables
 const bingoBoard = document.querySelector(".bingo-board");
