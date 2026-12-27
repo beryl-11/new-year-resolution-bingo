@@ -28,7 +28,7 @@ authButton.addEventListener("click", handleAuth);
 
 async function createDBEntry() {
     await setDoc(doc(db, "users", uid), {
-        resolutions: [],
+        resolutions: ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""],
         friends: []
     });
 }
