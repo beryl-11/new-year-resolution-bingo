@@ -1,7 +1,7 @@
 // Imports
 import { auth, db } from "./firebase.js";
 import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { doc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
@@ -15,9 +15,6 @@ let uid = auth.currentUser;
 
 // handler collection
 let slotClickHandlers = [];
-
-// Initiate starting state of site (edit or view)
-switchToDisplay();
 
 // check editMode
 modeToggle.addEventListener("click", checkEditMode);
@@ -45,6 +42,7 @@ function handleAuth() {
 
             // change appearance upon success
             authButton.textContent = "Sign Out";
+            switchToDisplay();
 
             // create new database entry for user
             createDBEntry();
@@ -120,5 +118,16 @@ function switchToEdit() {
 
 // =========== Firestore Database ===========
 async function getSlotText(slotIndex) {
-    return slotIndex;
+    if (uid) {
+        const docRef = doc(db, "users", uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+            // return the corresponding resolution to display in the bingo slot
+            return docSnap.data().resolutions[slotIndex];
+        } else {
+            // docSnap.data() will be undefined in this case
+            console.log("No such document!");
+        }
+    }
 }
