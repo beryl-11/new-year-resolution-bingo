@@ -67,10 +67,11 @@ a {
     aspect-ratio: 1 / 1;
     left: 2px;
     bottom: 2px;
-    height: 24px;
+    height: 20px;
 
     /* Appearance */
     background-color: var(--strong-blue);
+    border: 2px solid var(--text-color);
     border-radius: 5px;
     transition: transform .3s ease-in;
 }
