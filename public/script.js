@@ -92,7 +92,7 @@ function slotClickHandler(s) {
 
 // =========== Modes ===========
 function switchToDisplay() {
-    slots?.forEach((slot) => {
+    slots?.forEach((slot, i) => {
         // set div to not contenteditable
         slot.setAttribute("contenteditable", "false");
 
@@ -100,6 +100,9 @@ function switchToDisplay() {
         let currSlotClickHandler = slotClickHandler(slot);
         slotClickHandlers.push(currSlotClickHandler);
         slot.addEventListener("click", currSlotClickHandler);
+
+        // retrieve data and edit slot text content
+        getSlotText(i).then((slotText) => slot.textContent = slotText);
     })
 }
 
@@ -113,4 +116,9 @@ function switchToEdit() {
     })
 
     slotClickHandlers = [];
+}
+
+// =========== Firestore Database ===========
+async function getSlotText(slotIndex) {
+    return slotIndex;
 }
