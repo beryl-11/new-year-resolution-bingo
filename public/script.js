@@ -1,7 +1,8 @@
 // Imports
-import { auth, db } from "./firebase";
+import { auth, db } from "./firebase.js";
 
 // Declare all useful elements as variables
+const signInButton = document.getElementById("sign-in-button");
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
