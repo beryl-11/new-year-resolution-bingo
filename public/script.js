@@ -4,6 +4,7 @@ import { signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/fir
 
 // Declare all useful elements as variables
 const signInButton = document.getElementById("sign-in-button");
+const signOutButton = document.getElementById("sign-out-button");
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
@@ -18,10 +19,16 @@ switchToDisplay();
 // check editMode
 modeToggle.addEventListener("click", checkEditMode);
 
+// Authentication
+// remove sign out button at start
+signOutButton.addEventListener("click", handleSignOut);
+signOutButton.parentElement.removeChild(signOutButton);
+
 // check for sign in and handle it
 signInButton.addEventListener("click", handleSignIn);
 
 // Event Handlers
+// handle signing in
 function handleSignIn() {
     // sign in
     signInAnonymously(auth).then(() => {
@@ -33,9 +40,15 @@ function handleSignIn() {
     });
 
     // change appearance
-    let signedIn = document.createElement("p", "Hi You");
-    signInButton.parentElement.appendChild(signedIn);
+    signInButton.parentElement.appendChild(signOutButton);
     signInButton.parentElement.removeChild(signInButton);
+}
+
+function handleSignOut() {
+    console.log("sign out clicked");
+    // change appearance
+    signOutButton.parentElement.appendChild(signInButton);
+    signOutButton.parentElement.removeChild(signOutButton);
 }
 
 // Switch to edit mode on click of editButton
