@@ -5,6 +5,7 @@ import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/f
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
+const friendsButton = document.getElementById("friends-button");
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
@@ -30,8 +31,11 @@ async function createDBEntry() {
     });
 }
 
+// Friends Button
+friendsButton.addEventListener("click", showFriendsModal);
+
 // Event Handlers
-// handle authentication depending on signedOut
+/** Handle authentication depending on {@link uid}. If no uid, assume that user is not logged in and sign user in. Otherwise, sign out. */ 
 function handleAuth() {
     if (!uid) {
         // sign in to firebase
@@ -70,7 +74,12 @@ function handleAuth() {
     }
 }
 
-// Switch to edit mode on click of editButton
+/** Handle click event on friendsButton */
+function handleFriendsClick() {
+
+}
+
+/** Checks {@link editMode} and switches to the appropriate mode accordingly. */ 
 function checkEditMode() {
     editMode = modeToggle.checked;
 
@@ -83,6 +92,10 @@ function checkEditMode() {
 
 }
 
+/** Handle when a slot is clicked. Adds the completed class to the slot.
+ * 
+ * @param s - the bingo slot that was clicked.
+ */
 function slotClickHandler(s) {
     return function () {
         s.classList.toggle("completed");
@@ -90,6 +103,7 @@ function slotClickHandler(s) {
 }
 
 // =========== Modes ===========
+/** Switch bingo board to display mode. Slots are not editable in this mode. */
 function switchToDisplay() {
     slots?.forEach((slot, i) => {
         // set div to not contenteditable
@@ -105,6 +119,7 @@ function switchToDisplay() {
     })
 }
 
+/** Make bingo board to be editable. */
 function switchToEdit() {
     slots?.forEach((slot, i) => {
         // remove click event listener from slots
@@ -118,6 +133,11 @@ function switchToEdit() {
 }
 
 // =========== Firestore Database ===========
+/** Retrieves the text that should be displayed in a board slot.
+ * 
+ * @param {number} slotIndex - the index number associated with the slot whose text the function should retrieve.
+ * @return {string} A string containing the text associated with the inputted slot index.
+ */
 async function getSlotText(slotIndex) {
     if (uid) {
         const docRef = doc(db, "users", uid);
