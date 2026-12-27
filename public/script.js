@@ -1,6 +1,7 @@
 // Imports
 import { auth, db } from "./firebase.js";
 import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { collection, addDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
@@ -25,6 +26,19 @@ modeToggle.addEventListener("click", checkEditMode);
 // check auth state
 authButton.addEventListener("click", handleAuth);
 
+async function createDBEntry() {
+    try {
+        const docRef = await addDoc(collection(db, "users"), {
+            first: "Ada",
+            last: "Lovelace",
+            born: 1815
+        });
+        console.log("Document written with ID: ", docRef.id);
+    } catch (e) {
+        console.error("Error adding document: ", e);
+    }
+}
+
 // Event Handlers
 // handle authentication depending on signedOut
 function handleAuth() {
@@ -37,6 +51,10 @@ function handleAuth() {
 
             // change appearance upon success
             authButton.textContent = "Sign Out";
+
+            // create new database entry for user
+            createDBEntry();
+
         }).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
