@@ -1,6 +1,6 @@
 // Imports
 import { auth, db } from "./firebase.js";
-import { signInAnonymously, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Declare all useful elements as variables
@@ -12,63 +12,65 @@ const modeToggle = document.getElementById("edit-save-toggle");
 
 // track site states
 let editMode = false;
-let uid = auth.currentUser;
+let uid;
 const default_resolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
 
 // handler collection
 let slotClickHandlers = [];
+let slotBlurHandlers = [];
 
 // check editMode
 modeToggle.addEventListener("click", checkEditMode);
 
-// Authentication
-// check auth state
+// =========== Authentication ===========
+const provider = new GoogleAuthProvider();
+
+// check if request to sign in/out
 authButton.addEventListener("click", handleAuth);
 
 /** Initializes an empty dataset for the the given {@link uid}. */
-async function createDBEntry() {
-    await setDoc(doc(db, "users", uid), {
-        resolutions: default_resolutions,
-        friends: []
-    });
+async function createDBEntryIfNone() {
+    const docRef = doc(db, "users", uid);
+
+    // If try passed, then doc exists and do nothing. Otherwise, create the doc.
+    try {
+        await getDoc(docRef);
+    } catch {
+        await setDoc(docRef, {
+            resolutions: default_resolutions,
+            friends: []
+        })
+    };
 }
 
-// Friends Button
-friendsButton.addEventListener("click", showFriendsModal);
-
-// Event Handlers
-/** Handle authentication depending on {@link uid}. If no uid, assume that user is not logged in and sign user in. Otherwise, sign out. */ 
+/** Handle authentication depending on {@link uid}. If no uid, assume that user is not logged in and sign user in. Otherwise, sign out. */
 function handleAuth() {
     if (!uid) {
         // sign in to firebase
-        signInAnonymously(auth).then(() => {
-            // update uid
-            uid = auth.currentUser.uid;
-            console.log("sign in success!", uid);
+        signInWithPopup(auth, provider).then((result) => {
+            // This gives you a Google Access Token. You can use it to access the Google API.
+            const credential = GoogleAuthProvider.credentialFromResult(result);
+            const token = credential.accessToken;
+            // The signed-in user info.
+            const user = result.user;
 
-            // change appearance upon success
-            authButton.textContent = "Sign Out";
-            switchToDisplay();
-
-            // create new database entry for user
-            createDBEntry();
+            // IdP data available using getAdditionalUserInfo(result)
+            // ...
 
         }).catch((error) => {
+            // Handle Errors here.
             const errorCode = error.code;
             const errorMessage = error.message;
-            console.error(`${errorCode}: ${errorMessage}`);
+            // The email of the user's account used.
+            const email = error.customData.email;
+            // The AuthCredential type that was used.
+            const credential = GoogleAuthProvider.credentialFromError(error);
+            console.error(`${errorCode}: ${errorMessage}\nEmail: ${email}\nCredential${credential}`);
+            // ...
         });
     } else {
         // sign out from firebase
-        signOut(auth).then(() => {
-            // update uid
-            uid = null;
-            console.log("signed out successfully!");
-
-            // change appearance upon success
-            authButton.textContent = "Sign In";
-            switchToDisplay();
-        }).catch((error) => {
+        signOut(auth).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
             console.error(`${errorCode}: ${errorMessage}`);
@@ -76,14 +78,37 @@ function handleAuth() {
     }
 }
 
-/** Handle click event on friendsButton */
-function showFriendsModal() {
-    alert("Friends option coming soon");
-}
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        // update uid
+        uid = user.uid;
+        console.log("signed in as", uid);
 
-/** Checks {@link editMode} and switches to the appropriate mode accordingly. */ 
+        // change appearance upon success
+        authButton.textContent = "Sign Out";
+        checkEditMode();
+
+        // create new database entry for user if necessary
+        createDBEntryIfNone();
+    } else {
+        // update uid
+        uid = null;
+        console.log("signed out!");
+
+        // change appearance upon success
+        authButton.textContent = "Sign In";
+        checkEditMode();
+    }
+})
+
+// =========== Friends Button ===========
+friendsButton.addEventListener("click", showFriendsModal);
+
+// =========== Modes ===========
+/** Checks {@link editMode} and switches to the appropriate mode accordingly. */
 function checkEditMode() {
     editMode = modeToggle.checked;
+    // console.log(editMode);
 
     // switch mode based on editMode
     if (editMode) {
@@ -92,6 +117,58 @@ function checkEditMode() {
         switchToDisplay();
     }
 
+}
+
+/** Switch bingo board to display mode. Slots are not editable in this mode. */
+function switchToDisplay() {
+    slots?.forEach((slot, i) => {
+        // set div to not contenteditable
+        slot.setAttribute("contenteditable", "false");
+
+        // add click event handler from slots
+        let currSlotClickHandler = slotClickHandler(slot);
+        slotClickHandlers.push(currSlotClickHandler);
+        slot.addEventListener("click", currSlotClickHandler);
+
+        // remove blur event listener from slots
+        // console.log(slotBlurHandlers);
+        slot.removeEventListener("blur", slotBlurHandlers[i]);
+
+        // retrieve data and edit slot text content
+        getSlotText(i).then((slotText) => slot.textContent = slotText);
+    })
+
+    // reset slot blur handlers array
+    slotBlurHandlers = [];
+}
+
+/** Make bingo board to be editable. */
+function switchToEdit() {
+    let curr_uid_resolutions = default_resolutions;
+    getCurrUidData().then((value) => {
+        if (value) {
+            curr_uid_resolutions = value.resolutions;
+        }
+    });
+
+
+    slots?.forEach((slot, i) => {
+        // remove click event listener from slots
+        slot.removeEventListener("click", slotClickHandlers[i]);
+
+        // add event listener for editing
+        let currSlotBlurHandler = handleSlotBlur(slot, i, curr_uid_resolutions);
+        slotBlurHandlers.push(currSlotBlurHandler);
+        slot.addEventListener("blur", currSlotBlurHandler);
+
+        // set div to contenteditable
+        slot.setAttribute("contenteditable", "true");
+    })
+
+    // update the resolutions in the database
+
+    // reset the slot handlers array
+    slotClickHandlers = [];
 }
 
 /** Handle when a slot is clicked. Adds the completed class to the slot.
@@ -104,37 +181,29 @@ function slotClickHandler(s) {
     }
 }
 
-// =========== Modes ===========
-/** Switch bingo board to display mode. Slots are not editable in this mode. */
-function switchToDisplay() {
-    slots?.forEach((slot, i) => {
-        // set div to not contenteditable
-        slot.setAttribute("contenteditable", "false");
-
-        // add click event handler from slots
-        let currSlotClickHandler = slotClickHandler(slot);
-        slotClickHandlers.push(currSlotClickHandler);
-        slot.addEventListener("click", currSlotClickHandler);
-
-        // retrieve data and edit slot text content
-        getSlotText(i).then((slotText) => slot.textContent = slotText);
-    })
-}
-
-/** Make bingo board to be editable. */
-function switchToEdit() {
-    slots?.forEach((slot, i) => {
-        // remove click event listener from slots
-        slot.removeEventListener("click", slotClickHandlers[i]);
-
-        // set div to contenteditable
-        slot.setAttribute("contenteditable", "true");
-    })
-
-    slotClickHandlers = [];
+function handleSlotBlur(s, i, curr_uid_resolutions) {
+    return function () {
+        // curr_uid_resolutions[i] = s.textContent;
+        // console.log("blur handler", curr_uid_resolutions);
+    }
 }
 
 // =========== Firestore Database ===========
+async function getCurrUidData() {
+    if (uid) {
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+            // return the corresponding resolution to display in the bingo slot
+            // console.log("in function", docSnap.data());
+            return docSnap.data();
+        } else {
+            // docSnap.data() will be undefined in this case
+            // console.log("No such document!");
+        }
+    }
+}
+
 /** Retrieves the text that should be displayed in a board slot.
  * 
  * @param {number} slotIndex - the index number associated with the slot whose text the function should retrieve.
@@ -150,10 +219,15 @@ async function getSlotText(slotIndex) {
             return docSnap.data().resolutions[slotIndex];
         } else {
             // docSnap.data() will be undefined in this case
-            console.log("No such document!");
+            // console.log("No such document!");
             return default_resolutions[slotIndex];
         }
     } else {
         return default_resolutions[slotIndex];
     }
+}
+
+/** Handle click event on friendsButton */
+function showFriendsModal() {
+    alert("Friends option coming soon");
 }
