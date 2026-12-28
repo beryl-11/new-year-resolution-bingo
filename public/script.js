@@ -189,7 +189,12 @@ function slotClickHandler(s) {
     }
 }
 
-function handleSlotBlur(s, i, currUserResolutions) {
+/** On blur, the corresponding index in {@link currUserResolutions} should be set to the text of the current slot.
+ * 
+ * @param s - the slot Object
+ * @param {number} i - the index of the slot
+ */
+function handleSlotBlur(s, i) {
     return function () {
         // currUserResolutions[i] = s.textContent;
         // console.log("blur handler", currUserResolutions);
