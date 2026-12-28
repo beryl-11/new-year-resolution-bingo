@@ -26,7 +26,7 @@ authButton.addEventListener("click", handleAuth);
 async function createDBEntryIfNone() {
     const docRef = doc(db, "users", uid);
 
-    // If try passed, then doc exists and do nothing. Otherwise, create the doc.
+    // If try passed, then doc exists and retrieve data. Otherwise, create the new doc.
     try {
         const docSnap = await getDoc(docRef);
         currUserResolutions = docSnap.data().resolutions;
@@ -165,7 +165,7 @@ function switchToDisplay() {
 function switchToEdit() {
     slots?.forEach((slot, i) => {
         slot.textContent = currUserResolutions[i];
-        
+
         // remove click event listener from slots
         slot.removeEventListener("click", slotClickHandlers[i]);
 
