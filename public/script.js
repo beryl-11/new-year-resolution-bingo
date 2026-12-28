@@ -13,7 +13,8 @@ const modeToggle = document.getElementById("edit-save-toggle");
 // track site states
 let editMode = false;
 let uid;
-const default_resolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
+const defaultResolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
+let currUserResolutions = defaultResolutions;
 
 // handler collection
 let slotClickHandlers = [];
@@ -37,7 +38,7 @@ async function createDBEntryIfNone() {
         await getDoc(docRef);
     } catch {
         await setDoc(docRef, {
-            resolutions: default_resolutions,
+            resolutions: defaultResolutions,
             friends: []
         })
     };
@@ -144,10 +145,9 @@ function switchToDisplay() {
 
 /** Make bingo board to be editable. */
 function switchToEdit() {
-    let curr_uid_resolutions = default_resolutions;
     getCurrUidData().then((value) => {
         if (value) {
-            curr_uid_resolutions = value.resolutions;
+            currUserResolutions = value.resolutions;
         }
     });
 
@@ -157,7 +157,7 @@ function switchToEdit() {
         slot.removeEventListener("click", slotClickHandlers[i]);
 
         // add event listener for editing
-        let currSlotBlurHandler = handleSlotBlur(slot, i, curr_uid_resolutions);
+        let currSlotBlurHandler = handleSlotBlur(slot, i, currUserResolutions);
         slotBlurHandlers.push(currSlotBlurHandler);
         slot.addEventListener("blur", currSlotBlurHandler);
 
@@ -181,10 +181,10 @@ function slotClickHandler(s) {
     }
 }
 
-function handleSlotBlur(s, i, curr_uid_resolutions) {
+function handleSlotBlur(s, i, currUserResolutions) {
     return function () {
-        // curr_uid_resolutions[i] = s.textContent;
-        // console.log("blur handler", curr_uid_resolutions);
+        // currUserResolutions[i] = s.textContent;
+        // console.log("blur handler", currUserResolutions);
     }
 }
 
@@ -220,10 +220,10 @@ async function getSlotText(slotIndex) {
         } else {
             // docSnap.data() will be undefined in this case
             // console.log("No such document!");
-            return default_resolutions[slotIndex];
+            return defaultResolutions[slotIndex];
         }
     } else {
-        return default_resolutions[slotIndex];
+        return defaultResolutions[slotIndex];
     }
 }
 
