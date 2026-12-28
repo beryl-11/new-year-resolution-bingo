@@ -145,8 +145,11 @@ function switchToDisplay() {
             slot.addEventListener("click", currSlotClickHandler);
         }
 
-        // retrieve data and edit slot text content
-        getSlotText(i).then((slotText) => slot.textContent = slotText);
+        // If currently signed in, display based on database
+        if (uid) {
+            getSlotText(i).then((slotText) => slot.textContent = slotText);
+        }
+
     })
 
     // reset slot blur handlers array
