@@ -75,6 +75,7 @@ function handleAuth() {
 
 // determine if authentication state changed and act accordingly
 onAuthStateChanged(auth, (user) => {
+    console.log(slotClickHandlers, slotBlurHandlers);
     if (user) {
         // update uid
         uid = user.uid;
@@ -113,6 +114,7 @@ modeToggle.addEventListener("click", checkEditMode);
 
 /** Checks {@link editMode} and switches to the appropriate mode accordingly. */
 function checkEditMode() {
+    console.log("in checkEditMode:", slotClickHandlers);
     editMode = modeToggle.checked;
     // console.log(editMode);
 
@@ -135,11 +137,14 @@ function switchToDisplay() {
         // console.log(slotBlurHandlers);
         slot.removeEventListener("blur", slotBlurHandlers[i]);
 
-        // add click event handler from slots
-        let currSlotClickHandler = slotClickHandler(slot);
-        slotClickHandlers.push(currSlotClickHandler);
-        slot.addEventListener("click", currSlotClickHandler);
-
+        // add click event handler from slots only if the slot does not already have one
+        if (slotClickHandlers.length <= i) {
+            console.log("slotClickHandlers is empty!");
+            let currSlotClickHandler = slotClickHandler(slot);
+            slotClickHandlers.push(currSlotClickHandler);
+            slot.addEventListener("click", currSlotClickHandler);
+        }
+        
         // retrieve data and edit slot text content
         getSlotText(i).then((slotText) => slot.textContent = slotText);
     })
@@ -150,13 +155,6 @@ function switchToDisplay() {
 
 /** Make bingo board to be editable. */
 function switchToEdit() {
-    getCurrUidData().then((value) => {
-        if (value) {
-            currUserResolutions = value.resolutions;
-        }
-    });
-
-
     slots?.forEach((slot, i) => {
         // remove click event listener from slots
         slot.removeEventListener("click", slotClickHandlers[i]);
