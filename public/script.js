@@ -35,7 +35,8 @@ async function createDBEntryIfNone() {
 
     // If try passed, then doc exists and do nothing. Otherwise, create the doc.
     try {
-        await getDoc(docRef);
+        const docSnap = await getDoc(docRef);
+        currUserResolutions = docSnap.data().resolutions;
     } catch {
         await setDoc(docRef, {
             resolutions: defaultResolutions,
@@ -90,11 +91,14 @@ onAuthStateChanged(auth, (user) => {
         checkEditMode();
 
         // create new database entry for user if necessary
-        createDBEntryIfNone();
+        createDBEntryIfNone().then(() => console.log("hi", currUserResolutions));
     } else {
+        // empty currUserResolutions
+        currUserResolutions = defaultResolutions;
+
         // update uid
         uid = null;
-        console.log("signed out!");
+        console.log("signed out!", currUserResolutions);
 
         // change appearance upon success
         authButton.textContent = "Sign In";
