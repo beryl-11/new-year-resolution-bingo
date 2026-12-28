@@ -80,6 +80,7 @@ function handleAuth() {
     }
 }
 
+// determine if authentication state changed and act accordingly
 onAuthStateChanged(auth, (user) => {
     if (user) {
         // update uid
