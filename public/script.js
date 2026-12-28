@@ -131,14 +131,14 @@ function switchToDisplay() {
         // set div to not contenteditable
         slot.setAttribute("contenteditable", "false");
 
+        // remove blur event listener from slots
+        // console.log(slotBlurHandlers);
+        slot.removeEventListener("blur", slotBlurHandlers[i]);
+
         // add click event handler from slots
         let currSlotClickHandler = slotClickHandler(slot);
         slotClickHandlers.push(currSlotClickHandler);
         slot.addEventListener("click", currSlotClickHandler);
-
-        // remove blur event listener from slots
-        // console.log(slotBlurHandlers);
-        slot.removeEventListener("blur", slotBlurHandlers[i]);
 
         // retrieve data and edit slot text content
         getSlotText(i).then((slotText) => slot.textContent = slotText);
