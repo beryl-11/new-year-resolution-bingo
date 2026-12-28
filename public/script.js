@@ -16,13 +16,6 @@ let uid;
 const defaultResolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
 let currUserResolutions = defaultResolutions;
 
-// handler collection
-let slotClickHandlers = [];
-let slotBlurHandlers = [];
-
-// check editMode
-modeToggle.addEventListener("click", checkEditMode);
-
 // =========== Authentication ===========
 const provider = new GoogleAuthProvider();
 
@@ -111,6 +104,13 @@ onAuthStateChanged(auth, (user) => {
 friendsButton.addEventListener("click", showFriendsModal);
 
 // =========== Modes ===========
+// handler collection
+let slotClickHandlers = [];
+let slotBlurHandlers = [];
+
+// check editMode
+modeToggle.addEventListener("click", checkEditMode);
+
 /** Checks {@link editMode} and switches to the appropriate mode accordingly. */
 function checkEditMode() {
     editMode = modeToggle.checked;
