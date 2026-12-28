@@ -1,7 +1,7 @@
 // Imports
 import { auth, db } from "./firebase.js";
 import { signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { doc, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 // Declare all useful elements as variables
 const authButton = document.getElementById("auth-button");
@@ -129,6 +129,9 @@ function checkEditMode() {
 
 /** Switch bingo board to display mode. Slots are not editable in this mode. */
 function switchToDisplay() {
+    // update the resolutions in the database if user is signed in
+    updateResolutions();
+
     slots?.forEach((slot, i) => {
         // set div to not contenteditable
         slot.setAttribute("contenteditable", "false");
@@ -146,9 +149,11 @@ function switchToDisplay() {
         }
 
         // If currently signed in, display based on database
-        if (uid) {
-            getSlotText(i).then((slotText) => slot.textContent = slotText);
-        }
+        slot.textContent = currUserResolutions[i];
+        // if (uid) {
+        //     slot.textContent = currUserResolutions[i];
+        //     // getSlotText(i).then((slotText) => slot.textContent = slotText);
+        // } 
 
     })
 
@@ -159,6 +164,8 @@ function switchToDisplay() {
 /** Make bingo board to be editable. */
 function switchToEdit() {
     slots?.forEach((slot, i) => {
+        slot.textContent = currUserResolutions[i];
+        
         // remove click event listener from slots
         slot.removeEventListener("click", slotClickHandlers[i]);
 
@@ -172,8 +179,6 @@ function switchToEdit() {
         // set div to contenteditable
         slot.setAttribute("contenteditable", "true");
     })
-
-    // update the resolutions in the database
 
     // reset the slot handlers array
     slotClickHandlers = [];
@@ -196,27 +201,12 @@ function slotClickHandler(s) {
  */
 function handleSlotBlur(s, i) {
     return function () {
-        // currUserResolutions[i] = s.textContent;
-        // console.log("blur handler", currUserResolutions);
+        currUserResolutions[i] = s.textContent;
+        console.log("blur handler", currUserResolutions);
     }
 }
 
 // =========== Firestore Database ===========
-async function getCurrUidData() {
-    if (uid) {
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-            // return the corresponding resolution to display in the bingo slot
-            // console.log("in function", docSnap.data());
-            return docSnap.data();
-        } else {
-            // docSnap.data() will be undefined in this case
-            // console.log("No such document!");
-        }
-    }
-}
-
 /** Retrieves the text that should be displayed in a board slot.
  * 
  * @param {number} slotIndex - the index number associated with the slot whose text the function should retrieve.
@@ -237,6 +227,16 @@ async function getSlotText(slotIndex) {
         }
     } else {
         return defaultResolutions[slotIndex];
+    }
+}
+
+async function updateResolutions() {
+    if (uid) {
+        updateDoc(doc(db, "users", uid), {
+            resolutions: currUserResolutions
+        });
+    } else { // reset if no uid
+        currUserResolutions = defaultResolutions;
     }
 }
 
