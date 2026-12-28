@@ -144,7 +144,7 @@ function switchToDisplay() {
             slotClickHandlers.push(currSlotClickHandler);
             slot.addEventListener("click", currSlotClickHandler);
         }
-        
+
         // retrieve data and edit slot text content
         getSlotText(i).then((slotText) => slot.textContent = slotText);
     })
@@ -159,10 +159,12 @@ function switchToEdit() {
         // remove click event listener from slots
         slot.removeEventListener("click", slotClickHandlers[i]);
 
-        // add event listener for editing
-        let currSlotBlurHandler = handleSlotBlur(slot, i, currUserResolutions);
-        slotBlurHandlers.push(currSlotBlurHandler);
-        slot.addEventListener("blur", currSlotBlurHandler);
+        // add blur event handler on slots only if the slot does not already have one
+        if (slotBlurHandlers.length <= i) {
+            let currSlotBlurHandler = handleSlotBlur(slot, i, currUserResolutions);
+            slotBlurHandlers.push(currSlotBlurHandler);
+            slot.addEventListener("blur", currSlotBlurHandler);
+        }
 
         // set div to contenteditable
         slot.setAttribute("contenteditable", "true");
