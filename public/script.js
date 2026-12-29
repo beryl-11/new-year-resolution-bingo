@@ -70,9 +70,7 @@ function handleAuth() {
             // ...
         });
     } else {
-        // sign out from firebase
-        updateResolutions();
-        
+        // sign out from firebase        
         signOut(auth).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
@@ -100,6 +98,9 @@ onAuthStateChanged(auth, (user) => {
 
 
     } else {
+        // save progress before signing out
+        updateResolutions();
+
         // reset currUserResolutions and statuses
         currUserResolutions = defaultResolutions;
         currUserResolutionStatuses = defaultResolutionStatuses;
