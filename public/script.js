@@ -14,7 +14,9 @@ const modeToggle = document.getElementById("edit-save-toggle");
 let editMode = false;
 let uid;
 const defaultResolutions = ["", "", "", "", "", "", "", "", "", "", "", "", "BINGO", "", "", "", "", "", "", "", "", "", "", "", ""];
+const defaultResolutionStatuses = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
 let currUserResolutions = defaultResolutions;
+let currUserResolutionStatuses = defaultResolutionStatuses;
 
 // =========== Authentication ===========
 const provider = new GoogleAuthProvider();
@@ -34,6 +36,7 @@ async function createDBEntryIfNone() {
     } catch {
         await setDoc(docRef, {
             resolutions: defaultResolutions,
+            resolutionStatuses: defaultResolutionStatuses,
             friends: []
         })
     };
@@ -95,7 +98,7 @@ onAuthStateChanged(auth, (user) => {
 
 
     } else {
-        // empty currUserResolutions
+        // reset currUserResolutions and statuses
         currUserResolutions = defaultResolutions;
 
         // update uid
