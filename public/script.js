@@ -117,6 +117,11 @@ onAuthStateChanged(auth, (user) => {
 // =========== Friends Button ===========
 friendsButton.addEventListener("click", showFriendsModal);
 
+/** Handle click event on friendsButton */
+function showFriendsModal() {
+    alert("You think you have friends? :P");
+}
+
 // =========== Modes ===========
 // handler collection
 let slotClickHandlers = [];
@@ -234,9 +239,4 @@ async function updateResolutions() {
         currUserResolutions = defaultResolutions;
         currUserResolutionStatuses = defaultResolutionStatuses;
     }
-}
-
-/** Handle click event on friendsButton */
-function showFriendsModal() {
-    alert("You think you have friends? :P");
 }
