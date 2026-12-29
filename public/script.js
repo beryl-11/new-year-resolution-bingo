@@ -82,12 +82,16 @@ onAuthStateChanged(auth, (user) => {
         uid = user.uid;
         console.log("signed in as", uid);
 
-        // change appearance upon success
-        authButton.textContent = "Sign Out";
-        checkEditMode();
-
         // create new database entry for user if necessary
-        createDBEntryIfNone().then(() => console.log("hi", currUserResolutions));
+        createDBEntryIfNone().then(() => {
+            console.log("createDB func() successfully executed");
+            
+            // change appearance upon success
+            authButton.textContent = "Sign Out";
+            checkEditMode();
+        });
+
+
     } else {
         // empty currUserResolutions
         currUserResolutions = defaultResolutions;
