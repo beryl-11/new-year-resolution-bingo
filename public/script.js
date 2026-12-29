@@ -30,6 +30,7 @@ async function createDBEntryIfNone() {
     try {
         const docSnap = await getDoc(docRef);
         currUserResolutions = docSnap.data().resolutions;
+        console.log("createDBEntryIfNone set currUserResolutions to", currUserResolutions);
     } catch {
         await setDoc(docRef, {
             resolutions: defaultResolutions,
@@ -232,7 +233,7 @@ async function getSlotText(slotIndex) {
 
 async function updateResolutions() {
     if (uid) {
-        updateDoc(doc(db, "users", uid), {
+        await updateDoc(doc(db, "users", uid), {
             resolutions: currUserResolutions
         });
     } else { // reset if no uid
