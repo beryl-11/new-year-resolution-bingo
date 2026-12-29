@@ -31,7 +31,9 @@ async function createDBEntryIfNone() {
     // If try passed, then doc exists and retrieve data. Otherwise, create the new doc.
     try {
         const docSnap = await getDoc(docRef);
-        currUserResolutions = docSnap.data().resolutions;
+        const docData = docSnap.data();
+        currUserResolutions = docData.resolutions;
+        currUserResolutionStatuses = docData.resolutionStatuses;
         console.log("createDBEntryIfNone set currUserResolutions to", currUserResolutions);
     } catch {
         await setDoc(docRef, {
@@ -100,6 +102,7 @@ onAuthStateChanged(auth, (user) => {
     } else {
         // reset currUserResolutions and statuses
         currUserResolutions = defaultResolutions;
+        currUserResolutionStatuses = defaultResolutionStatuses;
 
         // update uid
         uid = null;
@@ -153,18 +156,18 @@ function switchToDisplay() {
         // add click event handler from slots only if the slot does not already have one
         if (slotClickHandlers.length <= i) {
             console.log("slotClickHandlers is empty!");
-            let currSlotClickHandler = slotClickHandler(slot);
+            let currSlotClickHandler = slotClickHandler(slot, i);
             slotClickHandlers.push(currSlotClickHandler);
             slot.addEventListener("click", currSlotClickHandler);
         }
 
-        // If currently signed in, display based on database
+        // display text
         slot.textContent = currUserResolutions[i];
-        // if (uid) {
-        //     slot.textContent = currUserResolutions[i];
-        //     // getSlotText(i).then((slotText) => slot.textContent = slotText);
-        // } 
 
+        // check if the slot is completed and should be marked green
+        if (currUserResolutionStatuses[i]) {
+            slot.classList.add("completed");
+        }
     })
 
     // reset slot blur handlers array
@@ -174,6 +177,7 @@ function switchToDisplay() {
 /** Make bingo board to be editable. */
 function switchToEdit() {
     slots?.forEach((slot, i) => {
+        // in case signed in in edit mode, ensure data is loaded
         slot.textContent = currUserResolutions[i];
 
         // remove click event listener from slots
@@ -197,10 +201,12 @@ function switchToEdit() {
 /** Handle when a slot is clicked. Adds the completed class to the slot.
  * 
  * @param s - the bingo slot that was clicked.
+ * @param {number} i - the index of the slot clicked.
  */
-function slotClickHandler(s) {
+function slotClickHandler(s, i) {
     return function () {
         s.classList.toggle("completed");
+        currUserResolutionStatuses[i] = s.classList.contains("completed");
     }
 }
 
@@ -243,10 +249,12 @@ async function getSlotText(slotIndex) {
 async function updateResolutions() {
     if (uid) {
         await updateDoc(doc(db, "users", uid), {
-            resolutions: currUserResolutions
+            resolutions: currUserResolutions,
+            resolutionStatuses: currUserResolutionStatuses,
         });
     } else { // reset if no uid
         currUserResolutions = defaultResolutions;
+        currUserResolutionStatuses = defaultResolutionStatuses;
     }
 }
 
