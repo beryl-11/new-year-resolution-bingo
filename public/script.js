@@ -66,6 +66,8 @@ function handleAuth() {
         });
     } else {
         // sign out from firebase
+        updateResolutions();
+        
         signOut(auth).catch((error) => {
             const errorCode = error.code;
             const errorMessage = error.message;
@@ -85,7 +87,7 @@ onAuthStateChanged(auth, (user) => {
         // create new database entry for user if necessary
         createDBEntryIfNone().then(() => {
             console.log("createDB func() successfully executed");
-            
+
             // change appearance upon success
             authButton.textContent = "Sign Out";
             checkEditMode();
