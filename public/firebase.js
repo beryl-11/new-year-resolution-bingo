@@ -19,9 +19,9 @@ const auth = getAuth();
 const db = getFirestore();
 
 // Emulators
-// if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
-//     connectAuthEmulator(auth, "http://127.0.0.1:9099");
-//     connectFirestoreEmulator(db, '127.0.0.1', 8080);
-// }
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+    connectAuthEmulator(auth, "http://127.0.0.1:9099");
+    connectFirestoreEmulator(db, '127.0.0.1', 8080);
+}
 
 export { auth, db };
