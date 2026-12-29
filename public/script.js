@@ -249,5 +249,5 @@ async function updateResolutions() {
 
 /** Handle click event on friendsButton */
 function showFriendsModal() {
-    alert("Friends option coming soon");
+    alert("You think you have friends? :P");
 }
