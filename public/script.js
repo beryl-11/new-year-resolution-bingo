@@ -223,29 +223,7 @@ function handleSlotBlur(s, i) {
 }
 
 // =========== Firestore Database ===========
-/** Retrieves the text that should be displayed in a board slot.
- * 
- * @param {number} slotIndex - the index number associated with the slot whose text the function should retrieve.
- * @return {string} A string containing the text associated with the inputted slot index.
- */
-async function getSlotText(slotIndex) {
-    if (uid) {
-        const docRef = doc(db, "users", uid);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-            // return the corresponding resolution to display in the bingo slot
-            return docSnap.data().resolutions[slotIndex];
-        } else {
-            // docSnap.data() will be undefined in this case
-            // console.log("No such document!");
-            return defaultResolutions[slotIndex];
-        }
-    } else {
-        return defaultResolutions[slotIndex];
-    }
-}
-
+/** Updates resolutions and resolutionStatuses in a specific user's document in the database. */
 async function updateResolutions() {
     if (uid) {
         await updateDoc(doc(db, "users", uid), {
