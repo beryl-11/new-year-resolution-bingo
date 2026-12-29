@@ -34,7 +34,6 @@ async function createDBEntryIfNone() {
         const docData = docSnap.data();
         currUserResolutions = docData.resolutions;
         currUserResolutionStatuses = docData.resolutionStatuses;
-        console.log("createDBEntryIfNone set currUserResolutions to", currUserResolutions);
     } catch {
         await setDoc(docRef, {
             resolutions: defaultResolutions,
@@ -81,15 +80,12 @@ function handleAuth() {
 
 // determine if authentication state changed and act accordingly
 onAuthStateChanged(auth, (user) => {
-    console.log(slotClickHandlers, slotBlurHandlers);
     if (user) {
         // update uid
         uid = user.uid;
-        console.log("signed in as", uid);
 
         // create new database entry for user if necessary
         createDBEntryIfNone().then(() => {
-            console.log("createDB func() successfully executed");
 
             // change appearance upon success
             authButton.textContent = "Sign Out";
@@ -107,7 +103,6 @@ onAuthStateChanged(auth, (user) => {
 
         // update uid
         uid = null;
-        console.log("signed out!", currUserResolutions);
 
         // change appearance upon success
         authButton.textContent = "Sign In";
@@ -133,9 +128,7 @@ modeToggle.addEventListener("click", checkEditMode);
 
 /** Checks {@link editMode} and switches to the appropriate mode accordingly. */
 function checkEditMode() {
-    console.log("in checkEditMode:", slotClickHandlers);
     editMode = modeToggle.checked;
-    // console.log(editMode);
 
     // switch mode based on editMode
     if (editMode) {
@@ -156,12 +149,10 @@ function switchToDisplay() {
         slot.setAttribute("contenteditable", "false");
 
         // remove blur event listener from slots
-        // console.log(slotBlurHandlers);
         slot.removeEventListener("blur", slotBlurHandlers[i]);
 
         // add click event handler from slots only if the slot does not already have one
         if (slotClickHandlers.length <= i) {
-            console.log("slotClickHandlers is empty!");
             let currSlotClickHandler = slotClickHandler(slot, i);
             slotClickHandlers.push(currSlotClickHandler);
             slot.addEventListener("click", currSlotClickHandler);
@@ -226,7 +217,6 @@ function slotClickHandler(s, i) {
 function handleSlotBlur(s, i) {
     return function () {
         currUserResolutions[i] = s.textContent;
-        console.log("blur handler", currUserResolutions);
     }
 }
 
