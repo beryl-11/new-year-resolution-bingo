@@ -41,6 +41,12 @@ header>span {
     width: calc(100vw / 3);
 }
 
+#header-left {
+    text-align: left;
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
 #header-right {
     display: flex;
     justify-content: end;
