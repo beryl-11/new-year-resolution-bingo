@@ -30,6 +30,37 @@ a {
     text-decoration: none;
 }
 
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    margin: 20px 10px 5px 10px;
+}
+
+header>span {
+    width: calc(100vw / 3);
+}
+
+#header-right {
+    display: flex;
+    justify-content: end;
+    gap: 5px;
+}
+
+.header-button {
+    background-color: var(--slot-background-color);
+    border: 2px solid var(--text-color);
+    border-radius: 5px;
+    font-family: "Amatic SC", sans-serif;
+    /* font-weight: 700; */
+    font-size: 1em;
+    padding: 1px 12px;
+}
+
+.header-button:hover {
+    background-color: var(--slot-background-color);
+}
+
 /* Mode Toggle Switch */
 .toggle-switch {
     display: inline-flex;
