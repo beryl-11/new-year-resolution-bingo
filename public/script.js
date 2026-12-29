@@ -173,6 +173,8 @@ function switchToDisplay() {
         // check if the slot is completed and should be marked green
         if (currUserResolutionStatuses[i]) {
             slot.classList.add("completed");
+        } else {
+            slot.classList.remove("completed");
         }
     })
 
