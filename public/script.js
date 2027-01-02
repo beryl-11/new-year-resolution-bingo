@@ -206,7 +206,6 @@ function slotClickHandler(s, i) {
     return function () {
         s.classList.toggle("completed");
         currUserResolutionStatuses[i] = s.classList.contains("completed");
-        console.log(currUserResolutionStatuses);
     }
 }
 
