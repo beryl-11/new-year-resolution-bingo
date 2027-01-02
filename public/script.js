@@ -9,6 +9,7 @@ const friendsButton = document.getElementById("friends-button");
 const bingoBoard = document.querySelector(".bingo-board");
 const slots = bingoBoard?.querySelectorAll(".board-slot");
 const modeToggle = document.getElementById("edit-save-toggle");
+const friendsModal = document.getElementById("friends-modal");
 
 // track site states
 let editMode = false;
@@ -115,7 +116,7 @@ friendsButton.addEventListener("click", showFriendsModal);
 
 /** Handle click event on friendsButton */
 function showFriendsModal() {
-    alert("You think you have friends? :P");
+    friendsModal.showModal();
 }
 
 // =========== Modes ===========
