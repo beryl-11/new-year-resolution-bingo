@@ -67,7 +67,7 @@ header>span {
     background-color: var(--slot-background-color);
 }
 
-/* Mode Toggle Switch */
+/* Edit/Save Mode Toggle Switch */
 .toggle-switch {
     display: inline-flex;
     align-items: center;
@@ -78,12 +78,12 @@ header>span {
     gap: 5px;
 }
 
-#edit-save-toggle {
+/* .toggle-switch input[type="checkbox"] {
     visibility: hidden;
     margin: 0;
     width: 0;
     height: 0;
-}
+} */
 
 .toggle-track {
     /* Positioning */
