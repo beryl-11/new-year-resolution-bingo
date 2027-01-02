@@ -1,5 +1,5 @@
 # new-year-resolution-bingo
-You can access the site at [https://new-year-resolution-bingo.web.app/](url)
+You can access the site [here](https://new-year-resolution-bingo.web.app/)!
 
 A simple webpage that allows you to set your New Year's resolutions on a bingo board and track your goals throughout the year.
 
