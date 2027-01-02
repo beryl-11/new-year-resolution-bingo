@@ -69,12 +69,15 @@ function handleAuth() {
             // ...
         });
     } else {
-        // sign out from firebase        
-        signOut(auth).catch((error) => {
-            const errorCode = error.code;
-            const errorMessage = error.message;
-            console.error(`${errorCode}: ${errorMessage}`);
-        })
+        // save progress before signing out
+        updateResolutions().then(() => {
+            // sign out from firebase upon successfully saving      
+            signOut(auth).catch((error) => {
+                const errorCode = error.code;
+                const errorMessage = error.message;
+                console.error(`${errorCode}: ${errorMessage}`);
+            })
+        });
     }
 }
 
@@ -94,9 +97,6 @@ onAuthStateChanged(auth, (user) => {
 
 
     } else {
-        // save progress before signing out
-        updateResolutions();
-
         // reset currUserResolutions and statuses
         currUserResolutions = defaultResolutions;
         currUserResolutionStatuses = defaultResolutionStatuses;
@@ -206,6 +206,7 @@ function slotClickHandler(s, i) {
     return function () {
         s.classList.toggle("completed");
         currUserResolutionStatuses[i] = s.classList.contains("completed");
+        console.log(currUserResolutionStatuses);
     }
 }
 
