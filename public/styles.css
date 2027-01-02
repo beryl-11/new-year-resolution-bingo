@@ -166,13 +166,13 @@ header>span {
     /* Appearance */
     border: 2px solid var(--text-color);
     border-radius: 5px;
+    padding: 10px;
     text-align: center;
     background-color: var(--slot-background-color);
     min-height: 20vh;
     max-height: 33vh;
     overflow: auto;
-    word-break: break-all;
-    hyphens: auto;
+    word-break: normal;
 }
 
 #free-slot {
